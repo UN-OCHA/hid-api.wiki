@@ -8,3 +8,5 @@ Humanitarian ID’s authentication service is built on [OpenID Connect 1.0](http
 
 This process relies on the [OAuth Implicit Flow](http://openid.net/specs/openid-connect-implicit-1_0.html), a mechanism to grant access to users that minimizes exposure of secret keys. This is the preferred method for Javascript-based, browser-side applications where the request details for authentication might be exposed.
 This interaction facilitates logging a user into Humanitarian ID and identifying that user to your application for local authentication.
+
+[[images/simple_auth_process.png]]
