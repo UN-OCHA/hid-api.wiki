@@ -107,6 +107,7 @@ The example below comes from the Basic Integration Guide.
       "id_token":"eyJ0 ... NiJ9.eyJ1c ... I6IjIifX0.DeWt4Qu ... ZXso"
     }
 
+
 ## Step 3 : Request User Account Info
 
 The User Account API allows you to pull information about the currently authenticated user. Humanitarian ID uses the Access Token to identify the user, confirm the client’s permission to access this API, and then returns the information the client needs to automatically authenticate the user on it’s end.
