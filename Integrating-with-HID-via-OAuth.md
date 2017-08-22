@@ -63,7 +63,7 @@ In order to issue this request, add an Authorization header using your client se
 
 If successful, the user will receive an HTTP/1.1 302 response back to your specified redirect_url. In the query string you will receive an Authorization Code (`code`). This code should be stored by the client and used to request a short-time Access Token for use in further API calls.
 
-## Step 2: Request Access & ID Tokens
+## Step 2 : Request Access and ID Tokens
 
 The next step is to use our Authorization Code to request temporary access to issue API calls. This extra step ensures that if somehow a specific API request is intercepted the credentials to replay the request will expire.
 
