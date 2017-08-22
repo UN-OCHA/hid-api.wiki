@@ -55,7 +55,7 @@ The authorization code is used to give the client application temporary access t
 
 Issue an HTTP GET request to https://auth.humanitarian.id/oauth/authorize with the same parameter you would use on the Simple/Implicit Authentication Process. Replace the response_type value of ‘token’ with ‘code’ to trigger the “Extra Secure/Basic” authentication flow.
 
-> https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
+    https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
 
 In order to issue this request, add an Authorization header using your client secret as a Basic Authentication token.
 
@@ -63,7 +63,7 @@ In order to issue this request, add an Authorization header using your client se
 
 If successful, the user will receive an HTTP/1.1 302 response back to your specified redirect_url. In the query string you will receive an Authorization Code (`code`). This code should be stored by the client and used to request a short-time Access Token for use in further API calls.
 
-## Step 2 : Request Access & ID Tokens
+## Step 2: Request Access & ID Tokens
 
 The next step is to use our Authorization Code to request temporary access to issue API calls. This extra step ensures that if somehow a specific API request is intercepted the credentials to replay the request will expire.
 
@@ -74,17 +74,17 @@ There are 2 options to authenticate your client: either through the “Authoriza
 
 Through the Authorization HTTP header:
 
-> POST /oauth/access_token HTTP/1.1
-> Host: auth.humanitarian.id
-> Authorization: Basic <client_id:client_secret(base64 encoded)>
-> Content-Type: application/x-www-form-urlencoded
-> grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>
+    POST /oauth/access_token HTTP/1.1
+    Host: auth.humanitarian.id
+    Authorization: Basic <client_id:client_secret(base64 encoded)>
+    Content-Type: application/x-www-form-urlencoded
+    grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>
 
 Through the POST body:
 
-> POST /oauth/access_token HTTP/1.1
-> Host: auth.humanitarian.id
-> Content-Type: application/x-www-form-urlencoded
-> grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client 
-> ID>&client_secret=<Client Secret>
+    POST /oauth/access_token HTTP/1.1
+    Host: auth.humanitarian.id
+    Content-Type: application/x-www-form-urlencoded
+    grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client 
+    ID>&client_secret=<Client Secret>
 
