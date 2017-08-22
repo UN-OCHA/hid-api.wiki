@@ -63,7 +63,7 @@ In order to issue this request, add an Authorization header using your client se
 
 If successful, the user will receive an HTTP/1.1 302 response back to your specified redirect_url. In the query string you will receive an Authorization Code (`code`). This code should be stored by the client and used to request a short-time Access Token for use in further API calls.
 
-## Step 2 : Request Access and ID Tokens
+## Step 2 : Request Access and ID Tokens
 
 The next step is to use our Authorization Code to request temporary access to issue API calls. This extra step ensures that if somehow a specific API request is intercepted the credentials to replay the request will expire.
 
@@ -87,4 +87,61 @@ Through the POST body:
     Content-Type: application/x-www-form-urlencoded
     grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client 
     ID>&client_secret=<Client Secret>
+
+### Response
+
+The response is a compound JSON object that contains the access token and a JWT-encoded ID token as specified in the OpenID Connect specification. The ID Token contains various details on the terms of access and should be verified as an extra step to validate the authenticity of the remote server.
+
+The Access Token itself is used to sign further API calls on the authority of Humanitarian ID.
+The example below comes from the Basic Integration Guide.
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json
+    Cache-Control: no-store
+    Pragma: no-cache
+    {
+      "access_token":"SlAV32hkKG",
+      "token_type":"Bearer",
+      "expires_in":3600,
+      "refresh_token":"tGzv3JOkF0XG5Qx2TlKWIA",
+      "id_token":"eyJ0 ... NiJ9.eyJ1c ... I6IjIifX0.DeWt4Qu ... ZXso"
+    }
+
+## Step 3 : Request User Account Info
+
+The User Account API allows you to pull information about the currently authenticated user. Humanitarian ID uses the Access Token to identify the user, confirm the client’s permission to access this API, and then returns the information the client needs to automatically authenticate the user on it’s end.
+
+### Request (https://auth.humanitarian.id/account.json)
+
+The access token should be sent using an access_token query string parameter.
+
+### Response
+
+The core account info for the user. It is up to the client application to maintain suitable mappings between its local identifier system and the information held by Humanitarian ID. However, the attribute that MUST be used in order to keep compliance with the OpenID Connect protocol is the “sub” attribute (see <https://openid.net/specs/openid-connect-basic-1_0.html#IDToken> ).
+
+    {
+      email: "joe.user@example.com",
+      email_verified: true,
+      given_name: "Joe",
+      family_name: "User",
+      sub: "joe.user@example.com_1436476594556"
+    }
+
+# Test Environments
+
+The following environment exists for testing the H.ID authentication service:
+
+ * <https://api2.dev.humanitarian.id>
+ * <https://app2.dev.humanitarian.id>
+
+If you are going to only integrate with HID for authentication with no other specific requirement, you will however be able to use the production environment directly.
+
+Also note that emails sent from the dev environment arrive in <https://mailhog.568elmp03.blackmesh.com/> (this is to avoid sending emails to real people from the dev environment).
+
+# Resources
+
+ * The OpenID Connect websites maintains a [list of libraries and plugins that can help you integrate with the Authentication service](http://openid.net/developers/libraries/). Some of these libraries are for providing an authentication service so read the description with care.
+ * If you need to integrate Humanitarian ID with a Drupal 7 website, you can very easily use the [HybridAuth](https://drupal.org/project/hybridauth) module, which provides integration with Humanitarian ID out of the box (refer to the [quickstart](https://github.com/UN-OCHA/hid_api/wiki/Quickstart-on-how-to-integrate-with-HID-Auth)
+ * JSON Web Token (JWT) debugger and integration information: <http://jwt.io/>
+
 
