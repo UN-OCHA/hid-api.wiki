@@ -44,3 +44,47 @@ Once these two steps are completed the user is redirected back to the original a
 # Extra Secure Authentication Process
 
 The “Extra Secure” authentication process uses the “Basic Flow” as described by OpenID Connect, which is built on the Auth grant flow in OAuth. This is the preferred authentication mechanism for server-based applications as it has an extra degree of security in the form of short-lived access tokens and the use of the client secret and JWT-encoded ID token that allows your application to actively check that the authentication being granted is correct and current for each interaction. See the [Basic Flow Guide](http://openid.net/specs/openid-connect-basic-1_0.html) for details on integrating as an OAuth consumer.
+
+[[images/secure_auth_process.png]]
+
+## Step 1 : Request Authorization Code
+
+The authorization code is used to give the client application temporary access to interact with Humanitarian ID. It limits expose of the client secret.
+
+### Request (https://auth.humanitarian.id/oauth/authorize)
+
+Issue an HTTP GET request to https://auth.humanitarian.id/oauth/authorize with the same parameter you would use on the Simple/Implicit Authentication Process. Replace the response_type value of ‘token’ with ‘code’ to trigger the “Extra Secure/Basic” authentication flow.
+
+> https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
+
+In order to issue this request, add an Authorization header using your client secret as a Basic Authentication token.
+
+### Response
+
+If successful, the user will receive an HTTP/1.1 302 response back to your specified redirect_url. In the query string you will receive an Authorization Code (`code`). This code should be stored by the client and used to request a short-time Access Token for use in further API calls.
+
+## Step 2 : Request Access & ID Tokens
+
+The next step is to use our Authorization Code to request temporary access to issue API calls. This extra step ensures that if somehow a specific API request is intercepted the credentials to replay the request will expire.
+
+### Request (https://auth.humanitarian.id/oauth/access_token)
+
+The request for a new Access Token is submitted with a redirect uri that will eventually be used to redirect the client back to their ultimate destination. The token request is a synchronous action, we cannot move forward to Step 3 until after we receive and validate the response.
+There are 2 options to authenticate your client: either through the “Authorization” HTTP header, or through parameters added in the POST body.
+
+Through the Authorization HTTP header:
+
+> POST /oauth/access_token HTTP/1.1
+> Host: auth.humanitarian.id
+> Authorization: Basic <client_id:client_secret(base64 encoded)>
+> Content-Type: application/x-www-form-urlencoded
+> grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>
+
+Through the POST body:
+
+> POST /oauth/access_token HTTP/1.1
+> Host: auth.humanitarian.id
+> Content-Type: application/x-www-form-urlencoded
+> grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client 
+> ID>&client_secret=<Client Secret>
+
