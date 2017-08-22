@@ -7,7 +7,7 @@ HID gives you the possibility to integrate your site with 2 different technologi
 
 If you want to use OAuth 2 / OpenID Connect, you will need the following information:
 
- * OAuth client ID and secret: if you do not have one, email info@humanitarian.id to request one
+ * OAuth client ID and secret: if you do not have one, you will need to [request one](https://github.com/UN-OCHA/hid_api/wiki/Requesting-an-OAuth-client-secret)
  * Authorize URL: <https://auth.humanitarian.id/oauth/authorize>
  * Access Token URL: <https://auth.humanitarian.id/oauth/access_token>
  * User profile URL: <https://auth.humanitarian.id/account.json>
