@@ -85,7 +85,7 @@ Through the POST body:
     POST /oauth/access_token HTTP/1.1
     Host: auth.humanitarian.id
     Content-Type: application/x-www-form-urlencoded
-    grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client 
+    grant_type=authorization_code&code=<Authentication Code>&redirect_uri=<redirect_uri>&client_id=<Client
     ID>&client_secret=<Client Secret>
 
 ### Response
@@ -108,7 +108,7 @@ The example below comes from the Basic Integration Guide.
     }
 
 
-## Step 3 : Request User Account Info
+## Step 3 : Request User Account Info
 
 The User Account API allows you to pull information about the currently authenticated user. Humanitarian ID uses the Access Token to identify the user, confirm the client’s permission to access this API, and then returns the information the client needs to automatically authenticate the user on it’s end.
 
@@ -144,5 +144,3 @@ Also note that emails sent from the dev environment arrive in <https://mailhog.5
  * The OpenID Connect websites maintains a [list of libraries and plugins that can help you integrate with the Authentication service](http://openid.net/developers/libraries/). Some of these libraries are for providing an authentication service so read the description with care.
  * If you need to integrate Humanitarian ID with a Drupal 7 website, you can very easily use the [HybridAuth](https://drupal.org/project/hybridauth) module, which provides integration with Humanitarian ID out of the box (refer to the [quickstart](https://github.com/UN-OCHA/hid_api/wiki/Quickstart-on-how-to-integrate-with-HID-Auth)
  * JSON Web Token (JWT) debugger and integration information: <http://jwt.io/>
-
-
