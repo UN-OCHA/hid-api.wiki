@@ -40,3 +40,7 @@ The service will verify your application and redirect the user to the next step,
  * if the user has never logged in with the client application before, they will be prompted to authorize the application to access their Humanitarian ID account.
 
 Once these two steps are completed the user is redirected back to the original application, to the redirect_uri specified in the initial request. See the [guide for details on the request back to the client](http://openid.net/specs/openid-connect-implicit-1_0.html#ImplicitResponse).
+
+# Extra Secure Authentication Process
+
+The “Extra Secure” authentication process uses the “Basic Flow” as described by OpenID Connect, which is built on the Auth grant flow in OAuth. This is the preferred authentication mechanism for server-based applications as it has an extra degree of security in the form of short-lived access tokens and the use of the client secret and JWT-encoded ID token that allows your application to actively check that the authentication being granted is correct and current for each interaction. See the [Basic Flow Guide](http://openid.net/specs/openid-connect-basic-1_0.html) for details on integrating as an OAuth consumer.
