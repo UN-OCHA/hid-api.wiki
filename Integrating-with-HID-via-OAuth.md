@@ -128,17 +128,6 @@ The core account info for the user. It is up to the client application to mainta
       sub: "joe.user@example.com_1436476594556"
     }
 
-# Test Environments
-
-The following environment exists for testing the H.ID authentication service:
-
- * <https://api2.dev.humanitarian.id>
- * <https://app2.dev.humanitarian.id>
-
-If you are going to only integrate with HID for authentication with no other specific requirement, you will however be able to use the production environment directly.
-
-Also note that emails sent from the dev environment arrive in <https://mailhog.568elmp03.blackmesh.com/> (this is to avoid sending emails to real people from the dev environment).
-
 # Resources
 
  * The OpenID Connect websites maintains a [list of libraries and plugins that can help you integrate with the Authentication service](http://openid.net/developers/libraries/). Some of these libraries are for providing an authentication service so read the description with care.
