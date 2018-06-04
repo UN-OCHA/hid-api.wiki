@@ -9,7 +9,8 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
  * Authorization URL: https://auth.humanitarian.id/oauth/authorize
  * Token URL: https://auth.humanitarian.id/oauth/access_token
  * Scope: profile
- * Fetch User Profile Script:
+ * Fetch User Profile Script
+
 
     function(access_token, ctx, callback) {
       request.get('https://auth.humanitarian.id/account.json', {
@@ -25,5 +26,6 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
         callback(null, profile);
       });
     }
+
 
 3. Save and try the new connection
