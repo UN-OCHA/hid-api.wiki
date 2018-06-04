@@ -11,7 +11,8 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
  * Scope: profile
  * Fetch User Profile Script:
 
-`function(access_token, ctx, callback) {
+`
+function(access_token, ctx, callback) {
   request.get('https://auth.humanitarian.id/account.json', {
     'headers': {
       'Authorization': 'Bearer ' + access_token,
@@ -24,6 +25,7 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
     delete profile._id;
     callback(null, profile);
   });
-}`
+}
+`
 
 3. Save and try the new connection
