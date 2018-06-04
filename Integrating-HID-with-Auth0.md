@@ -2,7 +2,6 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
 
 1. Follow the Auth0 documentation to add a new custom social connection: https://auth0.com/docs/connections/social/oauth2
 2. Create a new custom social connection with the following parameters:
-
  * Name: Humanitarian Id
  * Client ID: client ID provided by the HID team
  * Client secret: client secret provided by the HID team
@@ -11,7 +10,7 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
  * Scope: profile
  * Fetch User Profile Script
 
-
+```javascript
       function(access_token, ctx, callback) {
         request.get('https://auth.humanitarian.id/account.json', {
           'headers': {
@@ -26,6 +25,6 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
           callback(null, profile);
         });
       }
-
+```
 
 3. Save and try the new connection
