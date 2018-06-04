@@ -12,20 +12,20 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
  * Fetch User Profile Script
 
 
-    function(access_token, ctx, callback) {
-      request.get('https://auth.humanitarian.id/account.json', {
-        'headers': {
-          'Authorization': 'Bearer ' + access_token,
-          'User-Agent': 'Auth0'
-        }
-      }, function(e, r, b) {
-        if (e) return callback(e);
-        if (r.statusCode !== 200) return callback(new Error('StatusCode:' + r.statusCode));
-        var profile = JSON.parse(b);
-        delete profile._id;
-        callback(null, profile);
-      });
-    }
+      function(access_token, ctx, callback) {
+        request.get('https://auth.humanitarian.id/account.json', {
+          'headers': {
+            'Authorization': 'Bearer ' + access_token,
+            'User-Agent': 'Auth0'
+          }
+        }, function(e, r, b) {
+          if (e) return callback(e);
+          if (r.statusCode !== 200) return callback(new Error('StatusCode:' + r.statusCode));
+          var profile = JSON.parse(b);
+          delete profile._id;
+          callback(null, profile);
+        });
+      }
 
 
 3. Save and try the new connection
