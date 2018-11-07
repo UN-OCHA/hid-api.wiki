@@ -114,7 +114,7 @@ The User Account API allows you to pull information about the currently authenti
 
 ### Request (https://auth.humanitarian.id/account.json)
 
-The access token should be sent using an access_token query string parameter.
+The access token should be sent using the Authorization HTTP header.
 
 ### Response
 
