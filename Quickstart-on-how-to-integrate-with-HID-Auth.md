@@ -12,6 +12,8 @@ If you want to use OAuth 2 / OpenID Connect, you will need the following informa
  * Access Token URL: <https://auth.humanitarian.id/oauth/access_token>
  * User profile URL: <https://auth.humanitarian.id/account.json>
 
+For help on understanding how OAuht 2 / OpenID Connect works, see [this page](https://github.com/UN-OCHA/hid_api/wiki/Integrating-with-HID-via-OAuth).
+
 # Using JSON Web Tokens
 
 The API endpoint for JSON Web Tokens is the following: <https://api.humanitarian.id/api/v2/jsonwebtoken>.
