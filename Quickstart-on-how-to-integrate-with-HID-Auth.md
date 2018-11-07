@@ -45,3 +45,7 @@ Here is an example of code you could write to achieve this: <https://gist.github
 Finally, this is not required, but if you want to avoid seeing the “Closing…” message while a user is logging in, make sure you:
 1. Apply this patch to the hybridauth module: <https://www.drupal.org/files/issues/2420167-hybridauth_closing-7.x-2.15.patch>
 2. In the hybridauth HID settings, set the “Authentication window type” to “Current window”
+
+## Drupal 8
+
+The recommended way to integrate with a Drupal 8 website is to use the Social Auth HID module: https://drupal.org/project/social_auth_hid. Download and install the module, and insert your client ID and secret.
