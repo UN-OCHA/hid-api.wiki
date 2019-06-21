@@ -1,8 +1,8 @@
 HID provides the following environments:
 
 1. Development:
-* Application: https://app2.dev.humanitarian.id
-* API/Authentication: https://api2.dev.humanitarian.id
+* Application: https://app.dev.humanitarian.id
+* API/Authentication: https://api.dev.humanitarian.id
 
 The development environment is the least stable of the 3. It can be restarted at any time by the development team. Unless you are doing development on HID, you shouldn't use this environment.
 
