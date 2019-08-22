@@ -17,18 +17,35 @@ You will begin the Authorization process by redirecting the user to the OAuth Au
 Let's walk through the process with an imaginary, previously registered application with the Client ID `your-app-1`.
 Issue an API Call to authorize the user with the following parameters:
 
- * **client_id**: The unique Client ID, in our example this is `your-app-1`.
- * **redirect_uri**: The redirect URI registered to your application. For a web application this should be an absolute URL. For a device application you will probably need to create a custom protocol handler, resulting in something like `yourapp://authorized`.
- * **response_type**: This is the parameter that instructs Humanitarian ID which authentication process you want to use. Specify “token” for the “Simple/Implicit” authentication process.
- * **state**: A random value generated for the request your application will receive in the response. Ensure this value matches before trusting the server response to avoid [vulnerability to CSRF attacks](http://www.twobotechnologies.com/blog/2014/02/importance-of-state-in-oauth2.html).
+### `scope` (required)
 
-### Universal parameters
+Set this value to `profile`. In the future alternate scopes might be provided for different permissions to other services, so for forward-compatibility you MUST send this parameter with all requests.
 
-This parameter should be included with all requests. Even though we currently require a specific value for each of them, forwards compatibility with the evolution of Humanitarian ID requires these to be explicitly set in your client application.
+### `client_id` (required)
 
- * **scope**: The specific set of access permissions being requested of the authentication service. This value should be specified as “profile”. In the future alternate scopes might be provided for different permissions to other services.
+The unique Client ID, in our example this is `your-app-1`.
+### `redirect_uri` (required)
 
-### Example Request
+The redirect URI registered to your application. For a web application this should be an absolute URL. For a device application you will probably need to create a custom protocol handler, resulting in something like `yourapp://authorized`. Please note that using `redirect_url` with the lowercase letter "L" on the end is incorrect. It must be URI with an "i".
+
+### `response_type` (required)
+
+This is the parameter that instructs Humanitarian ID which authentication process you want to use. Specify `token` for the “Simple/Implicit” authentication process.
+
+### `state` (optional)
+
+A random value generated for the request your application will receive in the response. Ensure this value matches before trusting the server response to avoid [vulnerability to CSRF attacks](http://www.twobotechnologies.com/blog/2014/02/importance-of-state-in-oauth2.html).
+
+### `nonce` (optional)
+
+A number you send to HID **once and only once**. Sending this parameter reduces the possibility of replay-attacks (that is, if someone intercepted your authentication request, used it, then sent your request along as if nothing happened). Your system must manage the transmission and reception of unique `nonce` values,  and react accordingly. It will become part of the hash when users are redirected back to your application. Random strings, millisecond timestamps, or incrementing integers can all be easy source of `nonce` data.
+
+### :warning: Escape all values :warning:
+
+Be sure to properly escape all of these parameters, especially if you're using any [URI reserved characters](https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_in_a_URI): `!*'();:@&=+$,/?#[]`. It does not affect anything negatively when you encode non-reserved characters, so the safest solution is to simply encode all parameter values.
+
+## Example Request
+
  * Website Authentication Request: https://auth.humanitarian.id/oauth/authorize?response_type=token&client_id=your-app-1&scope=profile&redirect_uri=https://yourapp.example.com/oauthenticate&state=12345
  * Native Application Authentication Request: https://auth.humanitarian.id/oauth/authorize?response_type=token&client_id=your-app-1&scope=profile&redirect_uri=yourapp://authorized&state=12345
 
@@ -36,10 +53,11 @@ This parameter should be included with all requests. Even though we currently re
 
 The service will verify your application and redirect the user to the next step, which might vary depending on the user’s status or whether the application has been used by this user before:
 
- * if the user is not currently logged into Humanitarian ID, they will be prompted to login on the Humanitarian ID site. If another application sends the user to HID to login, an existing session will be leveraged in lieu of requiring login credentials again.
- * if the user has never logged in with the client application before, they will be prompted to authorize the application to access their Humanitarian ID account.
+ * If the user is not currently logged into Humanitarian ID, they will be prompted to login on the Humanitarian ID site. If another application sends the user to HID to login, an existing session will be leveraged in lieu of requiring login credentials again.
+ * If the user has never logged in with the client application before, they will be prompted to authorize the application to access their Humanitarian ID account.
 
-Once these two steps are completed the user is redirected back to the original application, to the redirect_uri specified in the initial request. See the [guide for details on the request back to the client](http://openid.net/specs/openid-connect-implicit-1_0.html#ImplicitResponse).
+Once these two steps are completed the user is redirected back to the original application, to the `redirect_uri` specified in the initial request. See the [OpenID guide for details on the request back to the client](http://openid.net/specs/openid-connect-implicit-1_0.html#ImplicitResponse).
+
 
 # Extra Secure Authentication Process
 
@@ -53,9 +71,11 @@ The authorization code is used to give the client application temporary access t
 
 ### Request (https://auth.humanitarian.id/oauth/authorize)
 
-Issue an HTTP GET request to https://auth.humanitarian.id/oauth/authorize with the same parameter you would use on the Simple/Implicit Authentication Process. Replace the response_type value of ‘token’ with ‘code’ to trigger the “Extra Secure/Basic” authentication flow.
+Issue an HTTP GET request to https://auth.humanitarian.id/oauth/authorize with the same parameter you would use on the Simple/Implicit Authentication Process. Replace the response_type value of `token` with `code` to trigger the “Extra Secure/Basic” authentication flow.
 
-    https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
+```
+https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
+```
 
 In order to issue this request, add an Authorization header using your client secret as a Basic Authentication token.
 
