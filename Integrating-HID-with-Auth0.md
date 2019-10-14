@@ -3,8 +3,8 @@ Integrating HID with Auth0 is relatively straightforward. Here is what you will 
 1. Follow the Auth0 documentation to add a new custom social connection: https://auth0.com/docs/connections/social/oauth2
 2. Create a new custom social connection with the following parameters:
  * Name: Humanitarian Id
- * Client ID: client ID provided by the HID team
- * Client secret: client secret provided by the HID team
+ * Client ID: client ID (provided by the HID team)[https://github.com/UN-OCHA/hid_api/wiki/Requesting-an-OAuth-client-secret]
+ * Client secret: client secret (provided by the HID team)[https://github.com/UN-OCHA/hid_api/wiki/Requesting-an-OAuth-client-secret]
  * Authorization URL: https://auth.humanitarian.id/oauth/authorize
  * Token URL: https://auth.humanitarian.id/oauth/access_token
  * Scope: profile
