@@ -26,7 +26,7 @@ Set this value to `profile`. In the future alternate scopes might be provided fo
 The unique Client ID, in our example this is `your-app-1`.
 ### `redirect_uri` (required)
 
-The redirect URI registered to your application. For a web application this should be an absolute URL. For a device application you will probably need to create a custom protocol handler, resulting in something like `yourapp://authorized`. Please note that using `redirect_url` with the lowercase letter "L" on the end is incorrect. It must be URI with an "i".
+One of the redirect URIs registered to your application. For a web application this should be an absolute URL. For a device application you will probably need to create a custom protocol handler, resulting in something like `yourapp://authorized`. Please note that using `redirect_url` with the lowercase letter "L" on the end is incorrect. It must be URI with an "i".
 
 ### `response_type` (required)
 
