@@ -51,3 +51,7 @@ Finally, this is not required, but if you want to avoid seeing the “Closing…
 ## Drupal 8
 
 The recommended way to integrate with a Drupal 8 website is to use the Social Auth HID module: https://drupal.org/project/social_auth_hid. Download and install the module, and insert your client ID and secret.
+
+## Auth0
+
+See (this page)[https://github.com/UN-OCHA/hid_api/wiki/Integrating-HID-with-Auth0] to integrate HID with Auth0.
