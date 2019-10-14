@@ -9,6 +9,7 @@ Here is the information we will need from you:
  * Unique **Base URL** for the application to verify ownership and clarify the distinction between similarly named applications.
  * **Login URL**: The URL on the client site that triggers a login via H.ID authentication. This is used for our information only.
  * **Redirect URL**: The URL on the client site where the user is returned after authenticating on H.ID.
+ * **LastPass Email**: we only share client secrets via secure notes in (LastPass)[https://www.lastpass.com]. If you do not already have an account, please create one, it's a free service.
 
 Note that the production environment of your application **MUST** use SSL (HTTPS) in order for your application to be accepted. 
 
@@ -40,3 +41,11 @@ Coming back to our YourApp.example.com example here is the information provided:
 
  * **Client ID**: yourapp
  * **Client Secret**: l91643whK068FkPwEW40SW1478rDc4wb
+
+**How to receive a client secret via LastPass**
+
+In Humanitarian ID all secrets for authentication clients are shared via LastPass. In order to accept a password share you will need to complete all of the following steps:
+
+* create a free account, install the browser plugin, and log in via the browser plugin.
+* Once you’ve done this, you can share the email you used to create the account with the Humanitarian ID team to receive the client-ID and secret as a secured shared note.
+* As by the requirements from OICT we only share secrets via LastPass as this is a free service. Unfortunately, we do not support other password sharing services.
