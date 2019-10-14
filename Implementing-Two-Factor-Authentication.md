@@ -1,15 +1,6 @@
-# Disclaimer
-
-Currently, two-factor authentication within HID is just a proof-of-concept. We do not recommend using it in your application to do more than just "give it a try".
-
 # 2FA methods
 
-HID supports 2 two-factor authentication methods:
-
-* 2FA via an application (such as for example Google Authenticator)
-* 2FA via SMS
-
-2FA via SMS is currently being worked on and documentation will be added when this method will be available.
+HID only supports 2 factor authentication via an application (such as for example Google Authenticator). 2FA via SMS is not supported and there is no immediate plan to support it in the future.
 
 # Enabling 2FA via an application
 
