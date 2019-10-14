@@ -6,12 +6,16 @@ HID provides the following environments:
 
 The development environment is the least stable of the 3. It can be restarted at any time by the development team. Unless you are doing development on HID, you shouldn't use this environment.
 
+** Disclaimer **: emails sent by the development environment are caught by a [Mailhog](https://github.com/mailhog/MailHog) instance, and therefore will not be received by their recipient. If you would like to use this environment and get access to the Mailhog instance, please contact [info@humanitarian.id](mailto:info@humanitarian.id).
+
 2. Staging:
 * Application: https://app.staging.humanitarian.id
 * API: https://api.staging.humanitarian.id
 * Authentication: https://auth.staging.humanitarian.id
 
 The staging environment is almost as stable as the production environment. This is the environment you should use if you want to test your HID integration.
+
+** Disclaimer **: emails sent by the staging environment are caught by a [Mailhog](https://github.com/mailhog/MailHog) instance, and therefore will not be received by their recipient. If you would like to use this environment and get access to the Mailhog instance, please contact [info@humanitarian.id](mailto:info@humanitarian.id).
 
 3. Production
 * Applications: https://humanitarian.id
