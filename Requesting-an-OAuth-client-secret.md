@@ -9,7 +9,7 @@ Here is the information we will need from you:
  * Unique **Base URL** for the application to verify ownership and clarify the distinction between similarly named applications.
  * **Login URL**: The URL on the client site that triggers a login via H.ID authentication. This is used for our information only.
  * **Redirect URL**: The URL on the client site where the user is returned after authenticating on H.ID.
- * **LastPass Email**: we only share client secrets via secure notes in (LastPass)[https://www.lastpass.com]. If you do not already have an account, please create one, it's a free service.
+ * **LastPass Email**: we only share client secrets via secure notes in [LastPass](https://www.lastpass.com). If you do not already have an account, please create one, it's a free service.
 
 Note that the production environment of your application **MUST** use SSL (HTTPS) in order for your application to be accepted. 
 
