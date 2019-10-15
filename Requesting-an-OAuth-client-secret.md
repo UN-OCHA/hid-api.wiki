@@ -23,6 +23,7 @@ For the YourApp.example.com application the following might be provided.
  * **Base URL**: https://yourapp.example.com/
  * **Login URL**: https://yourapp.example.com/
  * **Redirect URL**: https://yourapp.example.com/hybridauth/endpoint?hauth.done=HumanitarianId
+ * **LastPass Email**: john@doe.com
 
 ## Our Response
 
