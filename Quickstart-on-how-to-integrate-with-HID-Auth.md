@@ -55,3 +55,7 @@ The recommended way to integrate with a Drupal 8 website is to use the Social Au
 ## Auth0
 
 See [this page](https://github.com/UN-OCHA/hid_api/wiki/Integrating-HID-with-Auth0) for how to integrate HID with Auth0.
+
+## Custom PHP
+
+You will find a repository with an example client integration in PHP [here](https://github.com/UN-OCHA/php-hid-example).
