@@ -59,3 +59,7 @@ See [this page](https://github.com/UN-OCHA/hid_api/wiki/Integrating-HID-with-Aut
 ## Custom PHP
 
 You will find a repository with an example client integration in PHP [here](https://github.com/UN-OCHA/php-hid-example).
+
+## Javascript and NodeJS
+
+You will find a repository with an example client integration in Javascript, using the NodeJS framework [here](https://github.com/UN-OCHA/node-hid-example).
