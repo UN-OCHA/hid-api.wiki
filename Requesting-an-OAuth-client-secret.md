@@ -11,7 +11,9 @@ Here is the information we will need from you:
  * **Redirect URL**: The URL on the client site where the user is returned after authenticating on H.ID.
  * **LastPass Email**: we only share client secrets via secure notes in [LastPass](https://www.lastpass.com). If you do not already have an account, please create one, it's a free service.
 
-Note that the production environment of your application **MUST** use SSL (HTTPS) in order for your application to be accepted. 
+⚠️  Note that the production environment of your application **MUST** use SSL (HTTPS) in order for your application to be accepted. If you are requesting a separate secret for local development, we will allow non-HTTPS Redirect URL values.
+
+⚠️  Due to the nature of OAuth, you **MUST** request configuration on a per-URL basis. That means your production, staging, dev, and even local environments must all have their own OAuth secrets issued by the team. Your development team may choose to share the config for local environments (provided that all team members can settle on one local URL that they all use). There is no limit to how many OAuth clients you can request.
 
 ## Example request
 
