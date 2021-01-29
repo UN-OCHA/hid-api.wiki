@@ -77,8 +77,6 @@ Issue an HTTP GET request to https://auth.humanitarian.id/oauth/authorize with t
 https://auth.humanitarian.id/oauth/authorize?response_type=code&client_id=your-app-1&scope=profile&redirect_uri=http://yourapp.example.com/oauthenticate&state=12345
 ```
 
-In order to issue this request, add an Authorization header using your client secret as a Basic Authentication token.
-
 ### Response
 
 If successful, the user will receive an HTTP/1.1 302 response back to your specified redirect_url. In the query string you will receive an Authorization Code (`code`). This code should be stored by the client and used to request a short-time Access Token for use in further API calls.
