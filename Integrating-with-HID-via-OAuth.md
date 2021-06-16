@@ -132,7 +132,14 @@ The User Account API allows you to pull information about the currently authenti
 
 ### Request (https://auth.humanitarian.id/account.json)
 
-The access token should be sent using the Authorization HTTP header.
+The access token should be sent using the Authorization HTTP header. Here is an example cURL command:
+
+```sh
+curl \
+  --request GET \
+  --url https://auth.humanitarian.id/account.json \
+  --header 'Authorization: Bearer TOKEN_GOES_HERE'
+```
 
 ### Response
 
