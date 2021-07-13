@@ -150,7 +150,7 @@ The core account info for the user. It is up to the client application to mainta
       email_verified: true,
       given_name: "Joe",
       family_name: "User",
-      sub: "joe.user@example.com_1436476594556"
+      sub: "6c2ab0472f95f51ab358d92f"
     }
 
 # Resources
