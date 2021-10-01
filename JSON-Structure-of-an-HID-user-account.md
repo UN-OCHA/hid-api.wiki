@@ -15,15 +15,6 @@ Below is the structure of an HID user account, as it is provided by the API when
 
   // OIDC standard claim
   "name":"John Doe",
-  // OIDC standard claim
-  "given_name":"John",
-  // OIDC standard claim
-  "family_name":"Doe",
-
-  // Legacy user_id: this is the attribute that was used by HID v1 for user identification.
-  // This is a non-standard attribute which should not be used anymore, but it is kept for
-  // compatibility reasons. If configuring a new website, use "sub" instead.
-  "user_id":"john@doe.com_1424269028313",
 
   // OIDC required property.
   "iss": "https://auth.humanitarian.id"
