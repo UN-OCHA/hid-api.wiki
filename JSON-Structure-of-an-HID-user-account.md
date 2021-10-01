@@ -3,18 +3,18 @@ Below is the structure of an HID user account, as it is provided by the API when
 ```js
 {
   // HID internal ID of a user (same as sub)
-  "id":"58e493063f0e0d00beec0b82",
+  "id": "58e493063f0e0d00beec0b82",
 
   // OIDC standard claim. Use this attribute to uniquely identify an HID user.
-  "sub":"58e493063f0e0d00beec0b82",
+  "sub": "58e493063f0e0d00beec0b82",
 
   // OIDC standard claim
-  "email":"john@doe.com",
+  "email": "john@doe.com",
   // OIDC standard claim
-  "email_verified":true,
+  "email_verified": "true",
 
   // OIDC standard claim
-  "name":"John Doe",
+  "name": "John Doe",
 
   // OIDC required property.
   "iss": "https://auth.humanitarian.id"
