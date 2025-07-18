@@ -1,3 +1,9 @@
+---
+### Deprecation Notice: Humanitarian ID
+
+After careful review, the Humanitarian ID project will be **officially decommissioned on 31 December 2025**. All developers and site owners currently integrating Humanitarian ID are advised to **transition to alternative authentication methods** as soon as possible.
+---
+
 As mentioned [here](https://github.com/UN-OCHA/hid_api/wiki/Quickstart-on-how-to-integrate-with-HID-Auth), authentication of a client application with Humanitarian ID can be done via JSON Web Tokens or OAuth 2 / OpenID Connect. This page looks in details into the integration via the OAuth 2 / OpenID Connect, which is currently the most widely used method.
 
 # Web Standards
